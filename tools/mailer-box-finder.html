@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mailer Box Finder | BoxSize</title>
+<meta name="description" content="Find the mailer box size that fits your product. Free tool from BoxSize.">
+<style>
+body{font-family:system-ui,Arial,sans-serif;max-width:720px;margin:0 auto;padding:24px;line-height:1.6;color:#222}
+h1{color:#0f766e} a{color:#0f766e}
+label{display:block;margin:12px 0 4px} input,select{padding:8px;width:220px}
+button{background:#0f766e;color:#fff;border:0;padding:10px 18px;border-radius:8px;cursor:pointer}
+#result{font-size:1.1em;margin-top:16px}
+</style>
+</head>
+<body>
+<p><a href="../index.html">← BoxSize</a></p>
+<h1>Mailer Box Finder</h1>
+<p>Enter your product's longest side and what it is, and we will suggest a starting point. Every BoxSize box is made to your exact size, so this is a guide, not a limit.</p>
+<label>Longest side of your product (cm)</label><input id="size" type="number" min="0" step="0.1" placeholder="e.g. 25">
+<label>What are you posting?</label>
+<select id="kind">
+<option>Small items (cosmetics, accessories)</option>
+<option>Books or flat items</option>
+<option>Clothing or soft goods</option>
+<option>Mixed or fragile items</option>
+</select>
+<p><button onclick="find()">Find my box</button></p>
+<p id="result"></p>
+<script>
+function find(){
+  var s=parseFloat(document.getElementById('size').value);
+  var k=document.getElementById('kind').value;
+  var r=document.getElementById('result');
+  if(!s||s<=0){r.textContent='Please enter the longest side in centimetres.';return;}
+  var box=Math.ceil(s+2);
+  var link='https://boxsize.co.uk/custom-mailer-boxes/';
+  var type='a custom mailer box';
+  if(k.indexOf('Books')===0){link='https://boxsize.co.uk/large-letter-boxes/';type='a large letter box';}
+  if(k.indexOf('Clothing')===0){link='https://boxsize.co.uk/custom-postal-boxes/';type='a custom postal box';}
+  r.innerHTML='Start with '+type+' around <strong>'+box+' cm</strong> on the longest side (your product + about 2 cm for packing). See <a href="'+link+'">'+type.replace('a ','')+' on boxsize.co.uk</a>.';
+}
+</script>
+<p>All boxes are made to your exact size — <a href="https://boxsize.co.uk/get-a-quote/">get a quote on boxsize.co.uk</a>. Minimum order 2,000 boxes.</p>
+<p>More tools: <a href="box-volume-calculator.html">Box volume calculator</a> · <a href="box-size-guide.html">Box size guide</a></p>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Box Volume Calculator | BoxSize</title>
+<meta name="description" content="Work out the volume of a box from its length, width and height. Free tool from BoxSize.">
+<style>
+body{font-family:system-ui,Arial,sans-serif;max-width:720px;margin:0 auto;padding:24px;line-height:1.6;color:#222}
+h1{color:#0f766e} a{color:#0f766e}
+label{display:block;margin:12px 0 4px} input{padding:8px;width:200px}
+button{background:#0f766e;color:#fff;border:0;padding:10px 18px;border-radius:8px;cursor:pointer}
+#result{font-size:1.2em;margin-top:16px;font-weight:bold}
+</style>
+</head>
+<body>
+<p><a href="../index.html">← BoxSize</a></p>
+<h1>Box Volume Calculator</h1>
+<p>Enter your box size in centimetres. Volume = length × width × height.</p>
+<label>Length (cm)</label><input id="l" type="number" min="0" step="0.1" placeholder="e.g. 30">
+<label>Width (cm)</label><input id="w" type="number" min="0" step="0.1" placeholder="e.g. 22">
+<label>Height (cm)</label><input id="h" type="number" min="0" step="0.1" placeholder="e.g. 8">
+<p><button onclick="calc()">Calculate volume</button></p>
+<p id="result"></p>
+<script>
+function calc(){
+  var l=parseFloat(document.getElementById('l').value),
+      w=parseFloat(document.getElementById('w').value),
+      h=parseFloat(document.getElementById('h').value);
+  var r=document.getElementById('result');
+  if(!l||!w||!h||l<=0||w<=0||h<=0){r.textContent='Please enter a length, width and height above zero.';return;}
+  var cm3=l*w*h;
+  r.textContent='Volume: '+cm3.toLocaleString('en-GB')+' cm³ ('+(cm3/1000).toLocaleString('en-GB')+' litres).';
+}
+</script>
+<p>Need this size printed? <a href="https://boxsize.co.uk/get-a-quote/">Get a quote on boxsize.co.uk</a> — minimum order 2,000 boxes, made to your exact size.</p>
+<p>More tools: <a href="box-size-guide.html">Box size guide</a> · <a href="mailer-box-finder.html">Mailer box finder</a></p>
+</body>
+</html>
